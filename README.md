@@ -81,7 +81,7 @@ Updates never overwrite `src/online-config.js`. Never put the `service_role` or 
 
 The code lives on GitHub (`greyCoderr/huli-ka`). A Cloudflare Workers project named `huli-ka` watches the `main` branch and puts every push online by itself. There is no build command.
 
-For every change: raise the number in `hulika-19` at the top of `sw.js`, then run `git add .`, `git commit -m "Update game"` and `git push`. The site updates in about a minute.
+For every change: raise the number in `hulika-20` at the top of `sw.js`, then run `git add .`, `git commit -m "Update game"` and `git push`. The site updates in about a minute.
 
 - `wrangler.jsonc` holds the Cloudflare settings. Its `name` must match the project name in the dashboard.
 - `.assetsignore` lists files that stay off the public website, such as these notes and Git's own folder. Keep `.git` in it.
