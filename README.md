@@ -81,10 +81,11 @@ Updates never overwrite `src/online-config.js`. Never put the `service_role` or 
 
 The code lives on GitHub (`greyCoderr/huli-ka`). A Cloudflare Workers project named `huli-ka` watches the `main` branch and puts every push online by itself. There is no build command.
 
-For every change: raise the number in `hulika-20` at the top of `sw.js`, then run `git add .`, `git commit -m "Update game"` and `git push`. The site updates in about a minute.
+For every change: raise the number in `hulika-21` at the top of `sw.js`, then run `git add .`, `git commit -m "Update game"` and `git push`. The site updates in about a minute.
 
 - `wrangler.jsonc` holds the Cloudflare settings. Its `name` must match the project name in the dashboard.
 - `.assetsignore` lists files that stay off the public website, such as these notes and Git's own folder. Keep `.git` in it.
+- `img/share.jpg` (1200x630) and the `og:` lines in `index.html` are what Facebook and Messenger show under a shared link.
 - `_headers` and `_redirects` are also read by Cloudflare. `_redirects` also sends visitors away from Git's folder and these notes, on both Workers and Pages.
 
 On another host, do not upload `README.md`, `AGENTS.md`, `server/` or `.git/`.
