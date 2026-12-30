@@ -1,0 +1,26 @@
+# Rules for AI coding assistants
+
+- Plain JavaScript modules and Three.js from `vendor/`. Do not add a framework, bundler, TypeScript or npm dependencies.
+- Target: a 4GB laptop and cheap Android phones. Keep near 120 draw calls and 250k triangles, shadow pass included. One shadow-casting sun, scenery casts only within 66 m. No post-processing.
+- Build models with `Build` / `Quads` in `src/kit.js`, using the shared materials. No downloaded 3D files.
+- Numbers, names, prices and fines go in `src/data.js`, not inside game code.
+- Rows in `src/track.js` must always leave a way through on lanes 1 to 3. Lane 0 (counterflow) must never be the only escape.
+- Every text needs both languages: `[English, Tagalog]` pairs in `src/data.js`, or a key in `src/i18n.js`. No emoji.
+- The look is a well-kept jeepney: flat enamel colour, pinstripes, sign-painter lettering (Sansita), navy panels, and a pink paper ticket. No gradients on type or buttons, no glass effects, neon glows or purple gradients.
+- Bike bodywork is made of `skin()` panels (sharp folded edges, crease line) in `src/models.js`. Follow each class's real proportions, no logos.
+- Lanes: always ask `track.lanes(d)`; the centro has two (1 and 2), elsewhere four.
+- Shapes are smooth: use `loft`, `tube` and rounded `box`, not stacked plain boxes. Anything seen from far away is built inside `detail.at(.5, ...)`.
+- No real motorcycle brands, real police logos or real people.
+- Treat everything from other players as untrusted: clean it in `src/net.js` and escape it in `src/ui.js`.
+- Buying always goes through `ui.buy` (asks) and `ui.confirm` (spends). Tapping an item only tries it on.
+- Buildings need all four walls: use `block()` in `src/maps.js`.
+- Characters change looks and lines only, never speed. Their file is loaded with `loadChar(id)` before use; do not import them at the top of a file.
+- Only `src/finish.js` decides places. Never work out a winner from what one phone sees.
+- Race pots are play money. Never connect them to payments or cash-out.
+- Do not copy from Google Maps or Street View. Use OpenStreetMap and keep its credit.
+- Online lobby and results show every rider the same way: name and bike, no "Bot" tag. The races page keeps one line saying computer riders fill the grid (`netOn`, `netOff`). Do not remove it, and never write text that claims a computer rider is a real person.
+- If you add a file to `src/` or `tx/`, add it to the list in `sw.js`.
+- Big surfaces use the finished pictures in `tx/` through `picture()`. Do not go back to painting walls, roads, plants or skies in code. Bright, flat, plastic-looking colours are a bug.
+- Scenery uses `matSolid`, traffic uses `matWorn`, and only the player's own bike uses the clean `matBody`.
+- Walls go through `wall()` or `block()`, which cut the sheet by whole bays and floors so windows never stretch.
+- Make one change at a time, then play the game before the next.

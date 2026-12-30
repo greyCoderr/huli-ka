@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Huli Ka!</title>
+<meta name="claude:search" content="Huli Ka! is a 3D endless motorcycle chase game on real Philippine places: Quezon City, Makati, Taguig, Alabang, the Bangui windmills, the Quezon to Sipocot highway and Sipocot, Camarines Sur. The player squeezes past jeepneys and tricycles while motorcycle police give chase, then gets an itemised traffic ticket or an impounded bike. It has a bike shop with twelve motorcycles, a garage with regional styles, ten playable characters, races for a winner's pot with boosts, banana peels and flying slippers, race rankings, missions, and English and Tagalog text.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0f1a33"><meta name="description" content="Kamote rider versus the police. Squeeze, escape, never get caught.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-flag" viewBox="0 0 32 32"><path d="M7 29V4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M8 5c6-3 10 3 18 0v13c-8 3-12-3-18 0z" fill="currentColor"/><path d="M13 5h4v5h-4zM21 6h4v5h-4zM13 14h4v4h-4zM17 10h4v4h-4z" fill="#fff" opacity=".85"/></symbol>
+  <symbol id="i-bike" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="7" cy="23" r="4.6"/><circle cx="25.5" cy="23" r="4.6"/></g><path d="M4 14c4-3 8-1 11 1l5-7h-3V5h6l2 9 1 4-3 1-1.500-3-4 7h-8c0-4-3-6-7-6z" fill="currentColor"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 32 32"><path d="M27 8.500a7.500 7.500 0 0 1-10 9L8.500 26a3.300 3.300 0 0 1-4.600-4.600L12.500 13a7.500 7.500 0 0 1 9-10l-4 4 1 4.500 4.500 1z" fill="currentColor"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 32 32"><path d="M9 4h14v8a7 7 0 0 1-14 0zM14.500 19h3v5h-3zM10 24h12v4H10z" fill="currentColor"/><path d="M9 7H4.500c0 5 2 7 5.500 7M23 7h4.500c0 5-2 7-5.500 7" fill="none" stroke="currentColor" stroke-width="2.400"/></symbol>
+  <symbol id="i-rider" viewBox="0 0 32 32"><path d="M16 2.500c5.500 0 9 3.800 9 9v2.200c0 3.300-2 5.800-4.500 6.800h-9C9 19.500 7 17 7 13.700v-2.200c0-5.200 3.500-9 9-9z" fill="currentColor"/><path d="M12 10.500h13v5H13.500a3 3 0 0 1-3-3c0-1.200.6-2 1.500-2z" fill="#fff" opacity=".9"/><path d="M3 30c.5-5 4-7.500 8-8 1.500 1.600 8.500 1.600 10 0 4 .5 7.500 3 8 8z" fill="currentColor"/></symbol>
+  <symbol id="i-tsinelas" viewBox="0 0 48 48"><path d="M20 4c8-2 13 4 12 12-1 7-3 9-2 15 1 7-1 13-8 13s-10-5-9-12c1-6-1-9-1-15 0-7 2-11.500 8-13z" fill="#f4f1e6" transform="rotate(14 24 24)"/><path d="M20.500 6.500c6-1.500 9.500 3 9 9.500-.7 6.500-3 9-2 15 1 6-1 10.500-5.500 10.500S15 38 15.700 32c.7-6-1-9.500-1-15 0-6 1.500-9.500 5.800-10.500z" fill="#1d6fd0" transform="rotate(14 24 24)"/><path d="M13 23c4-3 10-8 12-13 1 5 4 9 6 16" fill="none" stroke="#ffc91f" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round" transform="rotate(8 24 24)"/></symbol>
+  <symbol id="i-saging" viewBox="0 0 48 48"><path d="M22 8l4-1 1.500 9C36 19 43 27 44 36c-7 1-12-3-16-9 1 6 0 12-4 16-4-4-6-9-5-16-4 6-9 9-15 8 1-9 8-16 17-19z" fill="#ffd21f"/><path d="M27 17c4 4 6 7 6.500 12M21 17c-4 4-6 6-8 11M24 18v16" fill="none" stroke="#d99a00" stroke-width="2" stroke-linecap="round"/><path d="M21.500 6.500l5-1.500.6 5-4.600.6z" fill="#7a5412"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 32 32"><path fill="currentColor" fill-rule="evenodd" d="M13.500 3h5l.8 3.700 2.700 1.500 3.600-1.200 2.500 4.300-2.800 2.500v3.200l2.800 2.500-2.500 4.300-3.600-1.200-2.700 1.500-.8 3.900h-5l-.8-3.900-2.700-1.500-3.600 1.200-2.500-4.300L6.700 17v-3.200L3.900 11.300 6.400 7 10 8.200l2.700-1.500zM16 11a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9z"/></symbol>
+  <symbol id="i-scroll" viewBox="0 0 90 24"><path d="M2 12C18 2 30 2 44 11s28 8 42-5M20 15c10 6 22 5 30-1M8 17c6 4 10 4 15 2" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/><circle cx="86" cy="6" r="2.600" fill="currentColor"/></symbol>
+</svg>
+<canvas id="view" aria-label="Huli Ka!"></canvas>
+<div id="wait" hidden role="status"><i></i><b data-t="wait"></b></div>
+<div id="load"><span class="logo" role="img" aria-label="Huli Ka!"><span aria-hidden="true">Hul<i>ı<svg viewBox="0 0 40 34"><path d="M6 25V17a14 14 0 0 1 28 0v8z" class="dome"/><path d="M12 22v-5a8 8 0 0 1 5-7.400" class="shine"/><path d="M2 25h36v7H2z" class="base"/></svg></i> Ka!</span><svg class="skid" viewBox="0 0 300 26" preserveAspectRatio="none"><path d="M3 19C60 8 120 6 188 9s88 2 109-6M8 25C70 14 130 12 196 15s76 1 96-5"/></svg></span><div class="loader" id="loader" role="progressbar" aria-valuemin="0" aria-valuemax="100"><svg class="arc" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="75"/><circle cx="80" cy="80" r="75" pathLength="100" class="go"/></svg><svg class="wheel" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="51" class="tire"/><circle cx="60" cy="60" r="57" class="tread"/><circle cx="60" cy="60" r="41" class="rim"/><g id="spk" fill="#c9d1da"><path d="M54 48L47.500 22.500A40 40 0 0 1 55 20.300L58.500 47zM66 48L72.500 22.500A40 40 0 0 0 65 20.300L61.500 47z"/></g><use href="#spk" transform="rotate(72 60 60)"/><use href="#spk" transform="rotate(144 60 60)"/><use href="#spk" transform="rotate(216 60 60)"/><use href="#spk" transform="rotate(288 60 60)"/><circle cx="60" cy="60" r="21" class="disc"/><circle cx="60" cy="60" r="12" class="hub"/><circle cx="60" cy="60" r="4" class="axle"/><path d="M60 18.500v5" class="valve"/></svg></div><p id="loadT"><b id="loadN">0%</b><span id="loadS" data-t="loading"></span></p><small id="author"></small></div>
+
+<main id="home" class="scr" hidden>
+  <div class="top"><button class="chip2" data-act="utos"><b data-t="missions"></b><span id="utosN"></span></button><div class="right"><span class="coin" id="wallet"></span><button class="round" data-act="settings" data-al="settings"><svg><use href="#i-gear"/></svg></button></div></div>
+  <h1><span class="logo" role="img" aria-label="Huli Ka!"><span aria-hidden="true">Hul<i>ı<svg viewBox="0 0 40 34"><path d="M6 25V17a14 14 0 0 1 28 0v8z" class="dome"/><path d="M12 22v-5a8 8 0 0 1 5-7.400" class="shine"/><path d="M2 25h36v7H2z" class="base"/></svg></i> Ka!</span><svg class="skid" viewBox="0 0 300 26" preserveAspectRatio="none"><path d="M3 19C60 8 120 6 188 9s88 2 109-6M8 25C70 14 130 12 196 15s76 1 96-5"/></svg></span></h1><p id="best"></p>
+  <button id="baon" class="gift" data-act="baon" data-t="daily"></button>
+  <nav>
+    <button class="placeb" data-act="mapa"><i id="placeT"></i><span class="cap"><b id="placeN"></b><span id="placeS"></span></span></button>
+    <button class="btn red big bolts" data-act="run" data-focus><svg><use href="#i-scroll"/></svg><b data-t="ride"></b><svg class="fl"><use href="#i-scroll"/></svg><span data-t="rideSub"></span></button>
+    <div class="tiles"><button data-act="karera"><svg><use href="#i-flag"/></svg><b data-t="races"></b></button><button data-act="garahe"><svg><use href="#i-wrench"/></svg><b data-t="garage"></b></button><button data-act="board"><svg><use href="#i-cup"/></svg><b data-t="ranks"></b></button></div>
+  </nav>
+</main>
+
+<section id="hud" class="scr" hidden>
+  <div id="edge"></div>
+  <div class="top"><div class="plate"><i></i><i></i><b id="score">0</b><div id="where"></div><em id="scoreSub"></em></div><div class="right"><span class="coin" id="money"></span><button class="round" data-act="pause" data-al="pause"><i></i><i></i></button></div></div>
+  <div id="heat" role="img"></div><div id="wrong" hidden data-t="cf"></div><div id="track"><svg id="rmap" viewBox="0 0 100 110" aria-hidden="true"></svg><div id="dots"></div></div>
+  <div id="gap" hidden><span></span><b></b></div><div id="viols" aria-live="polite"></div><div id="banter"><b></b><span></span></div><div id="gads"></div><div id="teach"></div><div id="lamps" hidden><i></i><i></i><i></i></div><div id="count"></div>
+  <div id="speedo"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" class="rim"/><circle cx="60" cy="60" r="53" class="face"/><g class="ticks"><path d="M60 7V17" transform="rotate(-120 60 60)"/><path d="M60 9V14" transform="rotate(-108 60 60)"/><path d="M60 7V17" transform="rotate(-96 60 60)"/><path d="M60 9V14" transform="rotate(-84 60 60)"/><path d="M60 7V17" transform="rotate(-72 60 60)"/><path d="M60 9V14" transform="rotate(-60 60 60)"/><path d="M60 7V17" transform="rotate(-48 60 60)"/><path d="M60 9V14" transform="rotate(-36 60 60)"/><path d="M60 7V17" transform="rotate(-24 60 60)"/><path d="M60 9V14" transform="rotate(-12 60 60)"/><path d="M60 7V17" transform="rotate(0 60 60)"/><path d="M60 9V14" transform="rotate(12 60 60)"/><path d="M60 7V17" transform="rotate(24 60 60)"/><path d="M60 9V14" transform="rotate(36 60 60)"/><path d="M60 7V17" transform="rotate(48 60 60)"/><path d="M60 9V14" transform="rotate(60 60 60)"/><path d="M60 7V17" transform="rotate(72 60 60)" class=red/><path d="M60 9V14" transform="rotate(84 60 60)" class=red/><path d="M60 7V17" transform="rotate(96 60 60)" class=red/><path d="M60 9V14" transform="rotate(108 60 60)" class=red/><path d="M60 7V17" transform="rotate(120 60 60)" class=red/></g><g class="nums"><text x="30.6" y="81.0">0</text><text x="27.7" y="53.5">40</text><text x="46.2" y="32.9">80</text><text x="73.8" y="32.9">120</text><text x="92.3" y="53.5">160</text><text x="89.4" y="81.0">200</text></g><g id="needle" transform="rotate(-120 60 60)"><path d="M57.500 68L60 13l2.500 55z"/></g><circle cx="60" cy="60" r="7" class="hub"/></svg><b id="kph">0</b><span>km/h</span></div>
+  <button id="itemBtn" hidden><svg><use href="#i-tsinelas"/></svg><kbd>C</kbd></button><button id="boostBtn" hidden><b data-t="boost"></b><kbd>X</kbd></button>
+  <button id="helmetBtn" data-act="helmet"><span data-t="helmetBtn"></span> <b id="helmetN"></b></button>
+  <div id="pausePane" class="sheet" hidden><h2 id="pauseT"></h2><p id="pauseS" hidden></p><button class="btn red" data-act="resume"><b data-t="resume"></b></button><button class="plain" data-act="quit" data-t="quit"></button></div>
+</section>
+
+<section id="ticket" class="scr" hidden>
+  <div id="tkt"></div>
+  <div class="after"><div class="sum"><p><b id="tScore"></b> <span data-t="points"></span> <em id="tNew" data-t="record"></em></p><p id="tMoney"></p></div>
+  <button class="btn yellow" id="plea" data-act="plea"><b data-t="plea"></b><span id="pleaS"></span></button>
+  <div class="row"><button class="btn red" data-act="again" data-focus><b data-t="again"></b></button><button class="btn blue" data-act="bahay"><b data-t="home"></b></button></div></div>
+</section>
+
+<section id="mapa" class="scr panel" hidden><div class="sheet wide"><header class="ph"><button class="bk" data-act="home" data-al="back"></button><h2 data-t="choosePlace"></h2></header><div id="maps"></div><p class="credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" data-t="mapBy"></a></p></div></section>
+
+<section id="karera" class="scr panel" hidden><div class="sheet">
+  <header class="ph"><button class="bk" data-act="home" data-al="back"></button><h2 data-t="races"></h2></header><div class="fld"><h3 data-t="route"></h3><div id="routes"></div></div>
+  <div class="fld"><h3 data-t="pot"></h3><div class="seg four" id="potSeg"></div><p id="potN"></p></div>
+  <label class="inl"><span data-t="yourName"></span><input id="nameIn" maxlength="14" autocomplete="off" data-ph="ex"></label>
+  <div class="row"><button class="btn red" data-act="online" data-focus><b data-t="online"></b><span data-t="onlineSub"></span></button><button class="btn yellow" data-act="vsai"><b data-t="vsai"></b><span data-t="vsaiSub"></span></button></div><p id="recN"></p><p id="net"></p>
+  <div class="friends"><h3 data-t="friends"></h3><p data-t="friendsSub"></p><button class="btn blue slim" data-act="create"><b data-t="create"></b></button><div class="join"><label class="inl"><span data-t="room"></span><input id="codeIn" class="code" maxlength="6" autocomplete="off" autocapitalize="characters" data-ph="roomPh"></label><button class="small" data-act="room" data-t="join"></button></div></div></div></section>
+
+<section id="search" class="scr panel modal" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="roomCode"><header class="ph"><h2 id="roomCode"></h2><button class="bk x" data-act="leave" data-al="cancel"></button></header><div id="codeBox" hidden><b id="codeBig"></b><button class="small" data-act="copy" data-t="copy"></button><p id="codeNote"></p></div><ul id="slots" class="list"></ul><p id="potLine"></p><button id="startNow" class="btn red" data-act="startNow"><b data-t="startNow"></b></button></div></section>
+
+<section id="results" class="scr panel low" hidden><div class="sheet"><h2 id="rTitle"></h2><div id="rPot"><span></span><b></b></div><p id="rSay"></p><ol id="rList" class="list"></ol><p id="rPay"></p><div class="row"><button class="btn red" data-act="rematch" data-focus><b data-t="more"></b></button><button class="btn blue" data-act="home"><b data-t="home"></b></button></div></div></section>
+
+<section id="board" class="scr panel modal" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="boardT"><header class="ph"><h2 id="boardT" data-t="rankT"></h2><button class="bk x" data-act="home" data-al="close" data-focus></button></header><div class="seg three"><button data-act="kind" data-kind="score" data-t="kScore"></button><button data-act="kind" data-kind="wins" data-t="kWins"></button><button data-act="kind" data-kind="multa" data-t="kFine"></button></div><ol id="rank" class="list"></ol><div id="hist" hidden></div><p id="boardNote"></p>
+  <div class="join"><label><span data-t="yourName"></span><input id="nameIn2" maxlength="14" autocomplete="off" data-ph="ex"></label><button class="small" data-act="saveName" data-t="save"></button></div></div></section>
+
+<section id="utos" class="scr panel modal" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="utosT"><header class="ph"><h2 id="utosT" data-t="missions"></h2><button class="bk x" data-act="home" data-al="close" data-focus></button></header><ul id="ulist" class="list"></ul><p id="umult"></p><button id="uclaim" class="btn yellow" data-act="uclaim"><b data-t="claim"></b></button></div></section>
+<section id="settings" class="scr panel modal" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="settingsT"><header class="ph"><h2 id="settingsT" data-t="settings"></h2><button class="bk x" data-act="home" data-al="close" data-focus></button></header><div id="setL"></div></div></section>
+
+<section id="casa" class="scr" hidden>
+  <div class="top hub"><button class="bk" data-act="home" data-al="back"></button><nav class="seg three"><button data-act="casa" data-t="hBike" aria-pressed="true"></button><button data-act="tauhan" data-t="hRider"></button><button data-act="talyer" data-t="hParts"></button></nav></div><span class="coin" id="cwallet"></span>
+  <div class="spec">
+  <button class="arrow l" data-act="prev" data-al="prev"></button><button class="arrow r" data-act="next" data-al="next"></button>
+  <div id="cDots"></div><h2 id="cName"></h2><p id="cKind"></p><p id="cNote"></p><div id="cBars"></div><button id="cBuy" class="cta"></button></div>
+</section>
+
+<section id="tauhan" class="scr" hidden>
+  <div class="top hub"><button class="bk" data-act="home" data-al="back"></button><nav class="seg three"><button data-act="casa" data-t="hBike"></button><button data-act="tauhan" data-t="hRider" aria-pressed="true"></button><button data-act="talyer" data-t="hParts"></button></nav></div><span class="coin" id="hwallet"></span>
+  <div class="spec"><div id="faces" role="listbox" data-al="riders"></div><h2 id="hName"></h2><p id="hNote"></p><button id="hBuy" class="cta"></button></div>
+</section>
+
+<section id="talyer" class="scr" hidden>
+  <div class="top hub"><button class="bk" data-act="home" data-al="back"></button><nav class="seg three"><button data-act="casa" data-t="hBike"></button><button data-act="tauhan" data-t="hRider"></button><button data-act="talyer" data-t="hParts" aria-pressed="true"></button></nav></div><span class="coin" id="gwallet"></span>
+  <div class="bench"><div id="trybar" hidden><span id="tryN"></span><button class="off" data-act="tryOff" data-t="takeOff"></button><button class="price" id="tryB"></button></div><div class="tabs"><button data-act="tab" data-tab="konsepto" data-t="tabStyle"></button><button data-act="tab" data-tab="kulay" data-t="tabColor"></button><button data-act="tab" data-tab="piyesa" data-t="tabParts"></button><button data-act="tab" data-tab="lakas" data-t="tabPower"></button><button data-act="tab" data-tab="gadget" data-t="tabGadget"></button></div><div id="shelf"></div></div>
+</section>
+<div id="ask" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="askT"><h2 id="askT"></h2><dl><div><dt data-t="askPrice"></dt><dd id="askP"></dd></div><div><dt data-t="wallet"></dt><dd id="askW"></dd></div><div class="sumline"><dt id="askL"></dt><dd id="askA"></dd></div></dl><button id="askYes" class="btn red" data-act="askYes"><b data-t="yesBuy"></b></button><button id="askNo" class="btn plainb" data-act="askNo"></button></div></div>
+<div id="shutter" aria-hidden="true"></div>
+<div id="stamp" aria-live="assertive"></div><div id="toast" role="status"></div>
+<script type="module" src="src/main.js"></script>
+</body></html>
