@@ -1,3 +1,9 @@
 /README.md / 302
 /AGENTS.md / 302
 /server/* / 302
+/.git/* / 302
+/.vscode/* / 302
+/.gitignore / 302
+/.gitattributes / 302
+/.assetsignore / 302
+/wrangler.jsonc / 302

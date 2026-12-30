@@ -34,7 +34,7 @@ You can repaint the `.webp` files yourself, same size.
 
 Juan Tamad, Maria Clara, the White Lady, the Kapre and the Tikbalang are old folk tales or a public-domain novel. The others are made up.
 
-Two riders nod to content creators. **Kerwin** is Kerwin Noja by first name, and **Balagbag** is the Tagalog word for crosswise, which is also what fans call EJ Linag of Galawang Osas Bata. Their head shapes were fitted to points measured on the photos the owner supplied (eyes, nose, mouth, jaw, brows); skin, hair and clothes were then made by hand. Kerwin's jersey copies the layout in his photo, except the number and the back, which the photo does not show. No photo, voice or team logo is in the project, and their lines were written for this game. These are recognisable real people. The owner confirmed on 30 December 2026 that both approved it in writing; keep those approvals on file. Ask again before using them for something new, such as ads, merchandise or saying they endorse the game. To remove one, delete its line in `CHARS` and its name in `WHO` in `sw.js`.
+**Kerwin** and **Balagbag** are based on two content creators. The owner confirmed on 30 December 2026 that both approved it in writing. Ask them again before using their characters for something new, such as ads or merchandise. No photo, voice or team logo of theirs is in the project, and their lines were written for this game. To remove one, delete its line in `CHARS` and its name in `WHO` in `sw.js`.
 
 `hat` also takes care of a bigger head. The Kapre is about 2.5 m tall; every bike seat adjusts to him by itself.
 
@@ -79,13 +79,15 @@ Updates never overwrite `src/online-config.js`. Never put the `service_role` or 
 
 ## Publish
 
-The code lives in a **private** GitHub repository. Cloudflare Pages watches it and puts every push online by itself.
+The code lives on GitHub (`greyCoderr/huli-ka`). A Cloudflare Workers project named `huli-ka` watches the `main` branch and puts every push online by itself. There is no build command.
 
-1. GitHub: put this folder in a private repository named `huli-ka`.
-2. Cloudflare dashboard > Workers & Pages > Create > Pages > import the repository. Framework preset: None. Build command: empty. Output directory: `/`.
-3. Every later change: raise the number in `hulika-19` at the top of `sw.js`, then push. The site updates in about a minute.
+For every change: raise the number in `hulika-19` at the top of `sw.js`, then run `git add .`, `git commit -m "Update game"` and `git push`. The site updates in about a minute.
 
-`_headers` and `_redirects` are read by Cloudflare. The second one keeps these notes and the SQL off the public site. On another host, do not upload `README.md`, `AGENTS.md` and `server/`.
+- `wrangler.jsonc` holds the Cloudflare settings. Its `name` must match the project name in the dashboard.
+- `.assetsignore` lists files that stay off the public website, such as these notes and Git's own folder. Keep `.git` in it.
+- `_headers` and `_redirects` are also read by Cloudflare. `_redirects` also sends visitors away from Git's folder and these notes, on both Workers and Pages.
+
+On another host, do not upload `README.md`, `AGENTS.md`, `server/` or `.git/`.
 
 Kerwin and Balagbag show on the public site while `CREATORS_OK` in `src/data.js` is `true`. Set it to `false` to hide both at once.
 

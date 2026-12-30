@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers settings. The game is plain files, so there is no build and no server code.
+  "name": "huli-ka",
+  "compatibility_date": "2026-12-17",
+  // Keeps the free workers.dev address on after every update.
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "assets": { "directory": "." }
+}

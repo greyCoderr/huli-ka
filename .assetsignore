@@ -1,0 +1,11 @@
+# Files that stay on GitHub and are not put on the public website.
+.git
+.gitignore
+.gitattributes
+.vscode
+.wrangler
+node_modules
+wrangler.jsonc
+README.md
+AGENTS.md
+server
